@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Autenticação | Legião de Sangue</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+<link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="identidade.css">
+</head>
+
+<body class="auth-page">
+    <video class="imperial-background" autoplay muted loop playsinline>
+    <source src="assets/imperador.mp4" type="video/mp4">
+</video>
+
+<div class="imperial-overlay"></div>
+
+    <main class="auth-container">
+
+        <header class="auth-header">
+            <span class="auth-crown"><img class="coroa-imperial" src="assets/coroa-de-sangue.png" alt="" aria-hidden="true"></span>
+
+            <h1>Legião de Sangue</h1>
+
+            <p>BLOODCROWN GAMING • A FORTALEZA</p>
+
+            <blockquote>
+                A morte não é o fim.
+            </blockquote>
+        </header>
+
+        <section class="imperial-audience">
+
+    <div class="imperial-ornament">
+        ◆ ━━━━━ <img class="coroa-mini" src="assets/coroa-reduzida.png" alt="" aria-hidden="true"> ━━━━━ ◆
+    </div>
+
+    <h2>AUDIÊNCIA IMPERIAL</h2>
+
+    <p>
+        Antes de atravessar os portões da nossa
+        fortaleza, deves comparecer perante o
+        Grande Imperador da Legião de Sangue.
+    </p>
+
+    <h3>Vossa Excelência BloodCrown</h3>
+
+    <span class="imperial-title">
+        O Grande Imperador da Legião de Sangue
+    </span>
+
+    <blockquote>
+        “Somente aqueles que demonstrarem honra,
+        coragem e lealdade serão dignos de
+        carregar nosso estandarte.”
+    </blockquote>
+
+</section>
+        <div class="auth-grid auth-v2">
+            <aside class="auth-card imperial-guidance" id="imperial-guidance" hidden aria-live="polite">
+                <h2><img class="coroa-mini" src="assets/coroa-reduzida.png" alt="" aria-hidden="true"> Orientação Imperial</h2>
+                <h3 id="guidance-title"></h3>
+                <p id="guidance-text"></p>
+            </aside>
+
+            <!-- LOGIN -->
+            <section class="auth-card" id="login-panel" hidden>
+
+                <h2>Entrar</h2>
+
+                <form id="login-form">
+
+                    <label for="login-email">E-mail</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        placeholder="Seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="login-password">Senha</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        placeholder="Sua senha"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit">
+                        Entrar na Fortaleza
+                    </button>
+
+                </form>
+
+                <p id="login-status" role="status"></p>
+                <button type="button" class="auth-switch" data-mode="recovery">Esqueci minha senha</button>
+                <button type="button" class="auth-switch" data-mode="register">Não tenho conta</button>
+
+            </section>
+
+            <section class="auth-card" id="recovery-panel" hidden>
+                <h2>Recuperação Imperial</h2>
+                <p>Até os maiores guerreiros podem perder suas chaves.</p>
+                <form id="recovery-form">
+                    <label for="recovery-email">Teu e-mail de acesso</label>
+                    <input type="email" id="recovery-email" autocomplete="email" required>
+                    <button type="submit">Solicitar recuperação de acesso</button>
+                </form>
+                <p id="recovery-status" role="status"></p>
+                <button type="button" class="auth-switch" data-mode="login">Relembrou tua senha? Retomar o login</button>
+            </section>
+            <!-- CADASTRO -->
+            <section class="auth-card" id="register-panel">
+
+                <h2>Recrutamento Imperial</h2>
+
+                <form id="register-form">
+
+                    <label for="register-username">
+                        Nickname
+                    </label>
+
+                    <input
+                        type="text"
+                        id="register-username"
+                        placeholder="Seu apelido"
+                        autocomplete="nickname"
+                        maxlength="40"
+                        required
+                    >
+
+                    <label for="register-email">E-mail</label>
+                    <input
+                        type="email"
+                        id="register-email"
+                        placeholder="Seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <label for="register-password">Senha</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        placeholder="Mínimo de 8 caracteres"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button type="submit">
+                        Jurar Lealdade
+                    </button>
+
+                </form>
+
+                <p id="register-status" role="status"></p>
+                <button type="button" class="auth-switch" data-mode="login">Já tenho uma conta</button>
+
+            </section>
+
+        </div>
+
+        <a class="auth-back" href="index.html">
+            ← Retornar à Fortaleza
+        </a>
+
+    </main>
+
+    <footer>
+        <img class="coroa-mini" src="assets/coroa-reduzida.png" alt="" aria-hidden="true"> Legião de Sangue · BloodCrown Gaming · 2026
+    </footer>
+
+<!-- Painel de Ambiência Imperial -->
+
+<!-- ======================================
+     BRASÃO SONORO IMPERIAL
+     ====================================== -->
+
+<aside class="imperial-sound-widget">
+
+    <!-- Menu retrátil -->
+
+    <div
+        id="imperial-sound-menu"
+        class="imperial-sound-panel"
+        hidden
+    >
+
+        <div class="imperial-sound-title">
+            <img class="coroa-mini" src="assets/coroa-reduzida.png" alt="" aria-hidden="true"> AMBIÊNCIA IMPERIAL
+        </div>
+
+        <!-- Ativar ou silenciar -->
+
+        <button
+            type="button"
+            id="imperial-sound-toggle"
+            class="imperial-sound-toggle"
+            aria-pressed="false"
+        >
+            🔊 Ativar ambiência
+        </button>
+
+        <!-- Abrir configurações -->
+
+        <button
+            type="button"
+            id="imperial-settings-toggle"
+            class="imperial-settings-toggle"
+            aria-expanded="false"
+            aria-controls="imperial-sound-settings"
+        >
+            <span>⚙ Configurações</span>
+            <span class="imperial-settings-arrow">⌄</span>
+        </button>
+
+        <!-- Configurações de áudio -->
+
+        <div
+            id="imperial-sound-settings"
+            class="imperial-sound-settings"
+            hidden
+        >
+
+            <div class="imperial-volume-header">
+
+                <label for="imperial-volume">
+                    Volume imperial
+                </label>
+
+                <span id="imperial-volume-value">
+                    100%
+                </span>
+
+            </div>
+
+            <input
+                type="range"
+                id="imperial-volume"
+                class="imperial-volume"
+                min="0"
+                max="100"
+                value="100"
+            >
+
+            <p class="imperial-sound-motto">
+                Que os ecos da Fortaleza te acompanhem.
+            </p>
+
+            <!-- Futuro player musical personalizado -->
+
+        </div>
+
+    </div>
+
+    <!-- Brasão flutuante -->
+
+    <button
+        type="button"
+        id="imperial-sound-emblem"
+        class="imperial-sound-emblem"
+        aria-label="Abrir menu de áudio imperial"
+        aria-expanded="false"
+        aria-controls="imperial-sound-menu"
+        title="Ambiência Imperial"
+    >
+
+        <svg
+            viewBox="0 0 60 60"
+            width="48"
+            height="48"
+            aria-hidden="true"
+        >
+
+            <circle
+                cx="30"
+                cy="30"
+                r="27"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="0.7"
+            />
+
+            <!-- Coroa imperial -->
+
+            <path
+                d="M13 14 L21 20 L30 10
+                   L39 20 L47 14 L42 29 H18 Z"
+                fill="currentColor"
+            />
+
+            <path
+                d="M18 32 H42"
+                stroke="currentColor"
+                stroke-width="2"
+            />
+
+            <!-- Alto-falante -->
+
+            <path
+                d="M19 39 H24 L31 34
+                   V50 L24 45 H19 Z"
+                fill="currentColor"
+            />
+
+            <!-- Ondas sonoras -->
+
+            <g id="imperial-sound-waves" hidden>
+
+                <path
+                    d="M35 38 Q43 42 35 46
+                       M39 34 Q52 42 39 50"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                />
+
+            </g>
+
+            <!-- Símbolo de silêncio -->
+
+            <g id="imperial-sound-muted">
+
+                <path
+                    d="M36 38 L45 47
+                       M45 38 L36 47"
+                    fill="none"
+                    stroke="#c76565"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                />
+
+            </g>
+
+        </svg>
+
+    </button>
+
+</aside>
+
+
+<!-- Motor Sonoro Imperial -->
+
+<!-- ==========================================
+     OS ECOS DA FORTALEZA
+     Convite de ambientação imperial
+     ========================================== -->
+
+<dialog
+    id="imperial-sound-invitation"
+    class="imperial-invitation"
+    aria-labelledby="imperial-invitation-title"
+    aria-describedby="imperial-invitation-description"
+>
+
+    <div class="imperial-invitation-content">
+
+        <div class="imperial-invitation-crown"
+             aria-hidden="true">
+            <img class="coroa-imperial" src="assets/coroa-de-sangue.png" alt="" aria-hidden="true">
+        </div>
+
+        <span class="imperial-invitation-brand">
+            LEGIÃO DE SANGUE
+        </span>
+
+        <h2 id="imperial-invitation-title">
+            OS ECOS DA FORTALEZA
+        </h2>
+
+        <p class="imperial-invitation-subtitle">
+            Uma experiência além dos portões.
+        </p>
+
+        <div class="imperial-invitation-divider"></div>
+
+        <p id="imperial-invitation-description">
+            Viajante, desejas ouvir as chamas,
+            os ventos e a grandiosa trilha sonora
+            do nosso Império?
+        </p>
+
+        <div class="imperial-invitation-actions">
+
+            <button
+                type="button"
+                id="imperial-invitation-accept"
+                class="imperial-invitation-accept"
+            >
+                🔊 Despertar a Fortaleza
+            </button>
+
+            <button
+                type="button"
+                id="imperial-invitation-decline"
+                class="imperial-invitation-decline"
+            >
+                🔇 Prosseguir em silêncio
+            </button>
+
+        </div>
+
+        <p class="imperial-invitation-note">
+            Sua preferência será lembrada
+            nas próximas visitas.
+        </p>
+
+        <div class="imperial-invitation-divider"></div>
+
+        <p class="imperial-invitation-motto">
+            A morte não é o fim.
+        </p>
+
+    </div>
+
+</dialog>
+
+<!-- ===================================== -->
+<!-- AVISO DE ENTREGA DO CORREIO IMPERIAL   -->
+<!-- ===================================== -->
+
+<dialog
+    id="imperial-mail-dialog"
+    class="imperial-mail-dialog"
+    aria-labelledby="imperial-mail-title"
+    aria-describedby="imperial-mail-description"
+>
+    <div class="imperial-mail-content">
+
+        <div class="imperial-mail-crown" aria-hidden="true">
+            <img class="coroa-imperial" src="assets/coroa-de-sangue.png" alt="" aria-hidden="true">
+        </div>
+
+        <span class="imperial-mail-brand">
+            LEGIÃO DE SANGUE
+        </span>
+
+        <div class="imperial-mail-divider"></div>
+
+        <h2 id="imperial-mail-title">
+            JURAMENTO SOLICITADO
+        </h2>
+
+        <p class="imperial-mail-subtitle">
+            Os portões da Fortaleza aguardam por ti.
+        </p>
+
+        <p id="imperial-mail-description">
+            Guerreiro, se teu cadastro for elegível,
+            receberás o Juramento de Sangue por e-mail.
+            Confirma teu alistamento para selar teu juramento.
+        </p>
+
+        <div class="imperial-mail-security">
+
+            <h3>🛡 SISTEMA DE DEFESA IMPERIAL</h3>
+
+            <p>
+                Não encontraste nossa mensagem?
+                Verifica também as seguintes pastas:
+            </p>
+
+            <ul>
+                <li>📥 Caixa de entrada</li>
+                <li>⚠️ Spam e lixo eletrônico</li>
+                <li>📂 Promoções e outras categorias</li>
+                <li>🗑️ Lixeira</li>
+            </ul>
+
+            <p class="imperial-mail-warning">
+                A entrega poderá levar alguns instantes.
+                Nunca compartilhes teu link ou código
+                de confirmação.
+            </p>
+
+        </div>
+
+        <form method="dialog">
+            <button
+                type="submit"
+                class="imperial-mail-confirm"
+            >
+                ⚔ Compreendi, verificarei meu e-mail
+            </button>
+        </form>
+
+        <div class="imperial-mail-divider"></div>
+
+        <p class="imperial-mail-motto">
+            A morte não é o fim.
+        </p>
+
+        <p class="imperial-mail-footer">
+            CORREIO IMPERIAL • BLOODCROWN GAMING
+        </p>
+
+    </div>
+</dialog>
+<script src="sounds.js"></script>
+<script type="module" src="login.js"></script>
+
+</body>
+
+</html>

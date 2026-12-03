@@ -1,0 +1,1975 @@
+/* =========================================
+   LEGIÃO DE SANGUE
+   Sistema visual de autenticação
+========================================= */
+
+.auth-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #f5e6d0;
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(
+            rgba(10, 6, 7, 0.82),
+            rgba(15, 5, 7, 0.96)
+        ),
+        url("assets/hero.jpg") center / cover no-repeat fixed;
+}
+
+/* CONTAINER PRINCIPAL */
+
+.auth-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 50px 24px;
+    box-sizing: border-box;
+}
+
+/* CABEÇALHO */
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.auth-crown {
+    display: block;
+    font-size: 65px;
+    color: #ddb36d;
+    text-shadow: 0 0 25px rgba(221, 179, 109, 0.6);
+    animation: crownGlow 3s ease-in-out infinite;
+}
+
+.auth-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 6vw, 64px);
+    color: #ddb36d;
+    margin: 10px 0;
+    text-shadow: 0 4px 15px #000;
+}
+
+.auth-header p {
+    color: #c99b58;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.auth-header blockquote {
+    color: #c8b49a;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+/* ORGANIZAÇÃO DOS FORMULÁRIOS */
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: start;
+}
+
+/* CARTÕES */
+
+.auth-card {
+    padding: 35px;
+    background: rgba(20, 12, 14, 0.92);
+    border: 1px solid rgba(221, 179, 109, 0.35);
+    border-top: 3px solid #a32128;
+    border-radius: 8px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(121, 31, 41, 0.12);
+
+    backdrop-filter: blur(8px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-card:hover {
+    border-color: #a87542;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(121, 31, 41, 0.25);
+}
+
+.auth-card h2 {
+    color: #ddb36d;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+/* FORMULÁRIOS */
+
+.auth-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+}
+
+.auth-card label {
+    color: #d9c4a5;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin-bottom: 10px;
+
+    background: #110c0d;
+    border: 1px solid #493036;
+    border-radius: 4px;
+
+    color: #ffffff;
+    font-size: 15px;
+
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.auth-card input::placeholder {
+    color: #8e8181;
+}
+
+.auth-card input:focus {
+    border-color: #ddb36d;
+    box-shadow: 0 0 12px rgba(221, 179, 109, 0.2);
+}
+
+/* BOTÕES */
+
+.auth-card button {
+    width: 100%;
+    padding: 16px;
+    margin-top: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #791f29,
+        #4b1018
+    );
+
+    border: 1px solid #a84c48;
+    border-radius: 4px;
+
+    color: #fff1d5;
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.auth-card button:hover {
+    background: linear-gradient(
+        135deg,
+        #a32128,
+        #791f29
+    );
+
+    border-color: #ddb36d;
+    box-shadow: 0 0 20px rgba(163, 33, 40, 0.5);
+    transform: translateY(-2px);
+}
+
+.auth-card button:active {
+    transform: translateY(0);
+}
+
+.auth-card button:focus-visible {
+    outline: 2px solid #ddb36d;
+    outline-offset: 4px;
+}
+
+.auth-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* MENSAGENS DO SISTEMA */
+
+#login-status,
+#register-status {
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+    overflow-wrap: anywhere;
+    margin: 15px 0 0;
+}
+
+.auth-success {
+    color: #80d49a;
+}
+
+.auth-error {
+    color: #ff6666;
+}
+
+/* RETORNAR À FORTALEZA */
+
+.auth-back {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 0;
+
+    color: #ddb36d;
+    text-decoration: none;
+    font-family: Georgia, serif;
+
+    transition: color 0.3s;
+}
+
+.auth-back:hover {
+    color: #fff1d5;
+}
+
+/* RODAPÉ */
+
+.auth-page footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #b69a76;
+    font-size: 13px;
+
+    background: rgba(10, 6, 7, 0.8);
+    border-top: 1px solid #493036;
+}
+
+/* ANIMAÇÃO DA COROA */
+
+@keyframes crownGlow {
+    0%, 100% {
+        text-shadow: 0 0 15px rgba(221, 179, 109, 0.3);
+    }
+
+    50% {
+        text-shadow: 0 0 35px rgba(221, 179, 109, 0.8);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 768px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-container {
+        padding: 35px 20px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .auth-header p {
+        letter-spacing: 2px;
+    }
+
+    .auth-page {
+        background-attachment: scroll;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-crown {
+        animation: none;
+    }
+
+    .auth-card,
+    .auth-card button,
+    .auth-card input,
+    .auth-back {
+        transition: none;
+    }
+}
+
+/* =========================================
+   SALÃO IMPERIAL - FUNDO CINEMATOGRÁFICO
+========================================= */
+
+body.auth-page {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background: #080505;
+    overflow-x: hidden;
+}
+
+.imperial-background {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    min-width: 100vw;
+    min-height: 100vh;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: left center;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.imperial-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.05) 0%,
+        rgba(0, 0, 0, 0.15) 40%,
+        rgba(0, 0, 0, 0.65) 100%
+    );
+    z-index: -1;
+    pointer-events: none;
+}
+
+.auth-page .auth-container,
+.auth-page footer {
+    position: relative;
+    z-index: 1;
+}
+
+/* =========================================
+   SALÃO IMPERIAL - POSICIONAMENTO
+========================================= */
+
+.auth-page .auth-container {
+    box-sizing: border-box;
+    width: 50%;
+    max-width: 900px;
+    margin: 0 0 0 auto;
+    padding: 30px;
+}
+
+.auth-page .auth-header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    border: none;
+    padding: 15px 0 25px;
+    text-align: center;
+}
+
+.auth-header h1 {
+    font-size: clamp(30px, 3.5vw, 60px);
+    margin: 0;
+}
+
+.auth-header p,
+.auth-header blockquote {
+    margin: 0;
+}
+
+.auth-page .auth-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.auth-page .auth-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 20px;
+}
+
+@media (max-width: 900px) {
+    .auth-page .auth-container {
+        width: 100%;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .auth-page .auth-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   AUDIÊNCIA IMPERIAL - BLOODCROWN
+========================================= */
+
+.auth-page .imperial-audience {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 16px 22px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 8, 10, 0.94),
+        rgba(8, 5, 5, 0.85)
+    );
+
+    border: 1px solid #9c7138;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 20px rgba(170, 0, 0, 0.18),
+        inset 0 0 25px rgba(130, 0, 0, 0.12);
+}
+
+.imperial-audience .imperial-ornament {
+    color: #e4bd75;
+    font-size: 16px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 12px #b51d25;
+}
+
+.imperial-audience h2 {
+    color: #ed6666;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    letter-spacing: 4px;
+    margin: 0 0 12px;
+    text-shadow: 0 0 15px rgba(255, 0, 0, 0.45);
+}
+
+.imperial-audience p {
+    color: #e7d9c6;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 10px;
+}
+
+.imperial-audience h3 {
+    color: #edc477;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 8px 0 4px;
+    text-shadow: 0 0 15px rgba(220, 160, 60, 0.3);
+}
+
+.imperial-audience .imperial-title {
+    display: block;
+    color: #c9a76a;
+    font-family: Georgia, serif;
+    font-size: 14px;
+}
+
+.imperial-audience blockquote {
+    color: #e7d9c6;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.5;
+    border-top: 1px solid rgba(201, 167, 106, 0.35);
+    margin: 12px 0 0;
+    padding: 10px 0 0;
+}
+
+/* Reduzir o espaço do cabeçalho */
+
+.auth-page .auth-header {
+    position: relative;
+    margin: 0 0 18px;
+    padding: 10px 0;
+    gap: 8px;
+}
+
+.auth-page .auth-header h1 {
+    font-size: clamp(28px, 3vw, 48px);
+    margin: 8px 0;
+}
+
+.auth-page .auth-header p,
+.auth-page .auth-header blockquote {
+    margin: 5px 0;
+}
+
+/* =========================================
+   AJUSTE FINO - SALÃO IMPERIAL
+========================================= */
+
+.auth-page .auth-container {
+    padding-top: 20px;
+    padding-bottom: 15px;
+}
+
+.auth-page .auth-header {
+    padding: 0;
+    margin-bottom: 15px;
+    gap: 4px;
+}
+
+.auth-page .auth-crown {
+    font-size: 42px;
+    line-height: 1;
+    margin: 0;
+}
+
+.auth-page .auth-header h1 {
+    font-size: clamp(28px, 3vw, 46px);
+    line-height: 1.15;
+    margin: 8px 0;
+}
+
+.auth-page .imperial-audience {
+    padding: 12px 18px;
+    margin-bottom: 15px;
+}
+
+.auth-page .auth-grid {
+    gap: 16px;
+    align-items: stretch;
+}
+
+.auth-page .auth-card {
+    padding: 18px;
+    margin: 0;
+    min-height: 0;
+}
+
+.auth-page .auth-card h2 {
+    font-size: 25px;
+    margin: 0 0 15px;
+}
+
+.auth-page .auth-card form {
+    padding: 14px;
+    margin: 0;
+    gap: 10px;
+}
+
+.auth-page .auth-card label {
+    margin: 0;
+    font-size: 13px;
+}
+
+.auth-page .auth-card input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 42px;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.auth-page .auth-card button {
+    min-height: 42px;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.auth-page .auth-back {
+    margin-top: 15px;
+}
+
+/* =========================================
+   ENERGIA CARMESIM - PAINÉIS IMPERIAIS
+========================================= */
+
+@keyframes energiaCarmesim {
+    0%, 100% {
+        border-color: #70252b;
+        box-shadow:
+            0 0 8px rgba(255, 25, 40, 0.15),
+            inset 0 0 8px rgba(255, 25, 40, 0.05);
+    }
+
+    50% {
+        border-color: #e04444;
+        box-shadow:
+            0 0 20px rgba(255, 25, 40, 0.40),
+            inset 0 0 12px rgba(255, 25, 40, 0.10);
+    }
+}
+
+.auth-page .auth-card {
+    animation: energiaCarmesim 4s ease-in-out infinite;
+    transition: box-shadow 0.3s ease;
+}
+
+.auth-page .auth-card:hover {
+    animation-play-state: paused;
+    border-color: #ff4545;
+    box-shadow: 0 0 25px rgba(255, 30, 45, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-card {
+        animation: none;
+    }
+}
+
+/* =========================================
+   OURO IMPERIAL - TÍTULO ANIMADO
+========================================= */
+
+@keyframes ouroImperial {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.auth-page .auth-header h1 {
+    background: linear-gradient(
+        110deg,
+        #926020 0%,
+        #d4a64e 25%,
+        #fff1b8 50%,
+        #e6bd65 75%,
+        #926020 100%
+    );
+
+    background-size: 250% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(
+        0 0 8px rgba(218, 165, 70, 0.25)
+    );
+
+    animation: ouroImperial 6s ease-in-out infinite;
+}
+
+/* COROA IMPERIAL */
+
+@keyframes coroaImperial {
+    0%, 100% {
+        filter: drop-shadow(0 0 5px #b88636);
+    }
+
+    50% {
+        filter: drop-shadow(0 0 16px #ffd77a);
+    }
+}
+
+.auth-page .auth-crown {
+    color: #e6bd65;
+    animation: coroaImperial 4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-header h1,
+    .auth-page .auth-crown {
+        animation: none;
+    }
+}
+
+/* =========================================
+   BOTÕES IMPERIAIS - BLOODCROWN
+========================================= */
+
+.auth-page .auth-card button {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        180deg,
+        #a51c2b,
+        #650b15 55%,
+        #350508
+    );
+
+    border: 1px solid #c88b50;
+    border-radius: 5px;
+
+    color: #fff1d5;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+
+    text-shadow: 0 2px 4px #000;
+
+    box-shadow:
+        0 0 12px rgba(255, 20, 40, 0.25),
+        inset 0 1px 3px rgba(255, 200, 150, 0.3);
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* REFLEXO LUMINOSO */
+
+.auth-page .auth-card button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 220, 150, 0.35),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+    animation: reflexoImperial 6s infinite;
+    pointer-events: none;
+}
+
+@keyframes reflexoImperial {
+    0%, 65% {
+        left: -120%;
+    }
+
+    100% {
+        left: 160%;
+    }
+}
+
+/* EFEITO AO PASSAR O MOUSE */
+
+.auth-page .auth-card button:hover {
+    border-color: #ffd77a;
+    box-shadow:
+        0 0 22px rgba(255, 30, 40, 0.65),
+        inset 0 0 12px rgba(255, 180, 80, 0.2);
+
+    transform: translateY(-2px);
+}
+
+/* EFEITO AO CLICAR */
+
+.auth-page .auth-card button:active {
+    transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-card button::before {
+        animation: none;
+    }
+
+    .auth-page .auth-card button {
+        transition: none;
+    }
+}
+
+/* =========================================
+   SELO IMPERIAL - BLOODCROWN
+========================================= */
+
+.auth-page .imperial-audience {
+    position: relative;
+    overflow: visible;
+}
+
+.auth-page .imperial-audience::after {
+    content: "♛";
+
+    position: absolute;
+    right: 12px;
+    bottom: -15px;
+
+    width: 58px;
+    height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #b82c35,
+        #790d19 50%,
+        #350408 100%
+    );
+
+    border: 3px double #c34a42;
+    border-radius: 46% 54% 48% 52%;
+
+    color: #e6bd65;
+    font-family: Georgia, serif;
+    font-size: 34px;
+
+    text-shadow:
+        0 2px 3px #350000,
+        0 0 5px #b88636;
+
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.8),
+        inset 0 0 8px #350000,
+        0 0 12px rgba(255, 30, 40, 0.25);
+
+    transform: rotate(-12deg);
+    z-index: 5;
+    pointer-events: none;
+}
+
+@media (max-width: 768px) {
+    .auth-page .imperial-audience::after {
+        width: 42px;
+        height: 42px;
+        font-size: 25px;
+        bottom: -10px;
+    }
+}
+
+/* =========================================
+   ORNAMENTOS MEDIEVAIS DOURADOS
+========================================= */
+
+.auth-page .auth-card {
+    position: relative;
+}
+
+.auth-page .auth-card::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+
+    background:
+        linear-gradient(#e6bd65, #e6bd65) top left,
+        linear-gradient(#e6bd65, #e6bd65) top left,
+        linear-gradient(#e6bd65, #e6bd65) top right,
+        linear-gradient(#e6bd65, #e6bd65) top right,
+        linear-gradient(#e6bd65, #e6bd65) bottom left,
+        linear-gradient(#e6bd65, #e6bd65) bottom left,
+        linear-gradient(#e6bd65, #e6bd65) bottom right,
+        linear-gradient(#e6bd65, #e6bd65) bottom right;
+
+    background-size:
+        25px 2px, 2px 25px,
+        25px 2px, 2px 25px,
+        25px 2px, 2px 25px,
+        25px 2px, 2px 25px;
+
+    background-repeat: no-repeat;
+
+    filter: drop-shadow(0 0 4px #b88636);
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Ajuste do selo imperial */
+
+.auth-page .imperial-audience::after {
+    right: 12px;
+    bottom: 20px;
+    width: 34px;
+    height: 34px;
+    font-size: 20px;
+}
+
+/* =========================================
+   ENTRADA CINEMATOGRÁFICA IMPERIAL
+========================================= */
+
+@keyframes entradaImperial {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-page .auth-header {
+    animation: entradaImperial 1.2s ease-out 0.2s both;
+}
+
+.auth-page .imperial-audience {
+    animation: entradaImperial 1.2s ease-out 0.7s both;
+}
+
+.auth-page .auth-card:nth-child(1) {
+    animation: entradaImperial 1s ease-out 1.2s both;
+}
+
+.auth-page .auth-card:nth-child(2) {
+    animation: entradaImperial 1s ease-out 1.5s both;
+}
+
+/* Acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .auth-header,
+    .auth-page .imperial-audience,
+    .auth-page .auth-card {
+        animation: none;
+    }
+}
+
+
+/* ==========================================
+   PAINEL DE AMBIÊNCIA IMPERIAL
+   ========================================== */
+
+.auth-page .imperial-sound-panel {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1000;
+
+    width: 250px;
+    max-width: calc(100vw - 48px);
+    padding: 18px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        rgba(25, 12, 14, 0.97),
+        rgba(8, 5, 6, 0.95)
+    );
+
+    border: 1px solid #a88745;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 20px rgba(180, 30, 30, 0.18),
+        0 0 10px rgba(212, 175, 55, 0.12),
+        inset 0 0 15px rgba(0, 0, 0, 0.6);
+
+    backdrop-filter: blur(12px);
+}
+
+/* Título imperial */
+
+.auth-page .imperial-sound-title {
+    color: #d4af37;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    text-align: center;
+
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid rgba(168, 135, 69, 0.4);
+}
+
+/* Botão de ativação sonora */
+
+.auth-page .imperial-sound-toggle {
+    display: block;
+    width: 100%;
+    padding: 11px 8px;
+
+    background: linear-gradient(
+        180deg,
+        #64151d,
+        #26080d
+    );
+
+    border: 1px solid #a88745;
+    border-radius: 5px;
+
+    color: #e8ce97;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.auth-page .imperial-sound-toggle:hover {
+    border-color: #f0cf78;
+    color: #fff1ca;
+
+    box-shadow:
+        0 0 15px rgba(212, 175, 55, 0.25),
+        0 0 12px rgba(180, 20, 20, 0.3);
+}
+
+.auth-page .imperial-sound-toggle[aria-pressed="true"] {
+    background: linear-gradient(
+        180deg,
+        #49391c,
+        #20170a
+    );
+
+    border-color: #d4af37;
+}
+
+/* Indicador de volume */
+
+.auth-page .imperial-volume-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-top: 16px;
+    margin-bottom: 8px;
+
+    color: #c9ad76;
+    font-family: Georgia, serif;
+    font-size: 11px;
+}
+
+.auth-page .imperial-volume-header label {
+    margin: 0;
+    color: #c9ad76;
+    font-size: 11px;
+}
+
+.auth-page #imperial-volume-value {
+    color: #d4af37;
+    font-weight: bold;
+}
+
+/* Barra de volume dourada */
+
+.auth-page input.imperial-volume {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: block;
+    width: 100%;
+    height: 5px;
+    padding: 0;
+    margin: 10px 0;
+
+    background: #45321e;
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+.auth-page .imperial-volume::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 14px;
+    height: 14px;
+
+    background: #d4af37;
+    border: 1px solid #f5d991;
+    border-radius: 50%;
+
+    box-shadow: 0 0 8px rgba(212, 175, 55, 0.6);
+}
+
+.auth-page .imperial-volume::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+
+    background: #d4af37;
+    border: 1px solid #f5d991;
+    border-radius: 50%;
+}
+
+/* Lema imperial */
+
+.auth-page .imperial-sound-motto {
+    margin: 14px 0 0;
+
+    color: #a88755;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    font-style: italic;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 768px) {
+
+    .auth-page .imperial-sound-panel {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        width: 250px;
+        margin: 20px auto;
+        padding: 14px;
+    }
+
+}
+
+
+/* ==========================================
+   BRASÃO SONORO IMPERIAL 2.0
+   ========================================== */
+
+/* Posicionamento do controle */
+
+.auth-page .imperial-sound-widget {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* Garantir que os menus fechados fiquem ocultos */
+
+.auth-page .imperial-sound-widget [hidden] {
+    display: none !important;
+}
+
+/* Medalhão imperial */
+
+.auth-page button.imperial-sound-emblem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+    min-width: 64px;
+    padding: 0;
+    margin: 0;
+
+    color: #d4af37;
+
+    background: radial-gradient(
+        circle at 35% 25%,
+        #492025,
+        #1b0c10 65%,
+        #080506
+    );
+
+    border: 2px solid #a88745;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 12px rgba(212, 175, 55, 0.2),
+        0 4px 15px rgba(0, 0, 0, 0.7),
+        inset 0 0 12px rgba(0, 0, 0, 0.7);
+
+    cursor: pointer;
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Brilho ao passar o mouse */
+
+.auth-page button.imperial-sound-emblem:hover {
+    transform: translateY(-3px);
+
+    border-color: #f0cf78;
+
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.45),
+        0 0 25px rgba(180, 20, 20, 0.25);
+}
+
+/* Estado com som ativo */
+
+.auth-page .imperial-sound-emblem.is-active {
+    border-color: #d4af37;
+
+    box-shadow:
+        0 0 18px rgba(212, 175, 55, 0.4),
+        inset 0 0 12px rgba(212, 175, 55, 0.1);
+}
+
+/* Menu retrátil */
+
+.auth-page .imperial-sound-widget
+.imperial-sound-panel {
+    position: relative;
+
+    top: auto;
+    bottom: auto;
+    left: auto;
+    right: auto;
+
+    width: 250px;
+    max-width: calc(100vw - 40px);
+
+    margin: 0;
+    padding: 16px;
+
+    animation: imperialMenuOpen 0.25s ease both;
+}
+
+/* Botão de configurações */
+
+.auth-page button.imperial-settings-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    margin-top: 10px;
+    padding: 11px 8px;
+
+    background: rgba(212, 175, 55, 0.04);
+
+    border: 1px solid rgba(168, 135, 69, 0.25);
+    border-radius: 5px;
+
+    color: #c9ad76;
+
+    font-family: Georgia, serif;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.auth-page button.imperial-settings-toggle:hover {
+    color: #f0cf78;
+    border-color: #a88745;
+    background: rgba(212, 175, 55, 0.08);
+}
+
+/* Seta das configurações */
+
+.auth-page .imperial-settings-arrow {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.auth-page .imperial-settings-toggle
+[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+.auth-page .imperial-settings-toggle[aria-expanded="true"]
+.imperial-settings-arrow {
+    transform: rotate(180deg);
+}
+
+/* Área de configurações */
+
+.auth-page .imperial-sound-settings {
+    margin-top: 14px;
+    padding-top: 4px;
+
+    border-top: 1px solid rgba(168, 135, 69, 0.3);
+
+    animation: imperialMenuOpen 0.25s ease both;
+}
+
+/* Navegação por teclado */
+
+.auth-page .imperial-sound-widget button:focus-visible,
+.auth-page .imperial-sound-widget input:focus-visible {
+    outline: 2px solid #f0cf78;
+    outline-offset: 4px;
+}
+
+/* Animação de abertura */
+
+@keyframes imperialMenuOpen {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptação para celulares */
+
+@media (max-width: 768px) {
+
+    .auth-page .imperial-sound-widget {
+        bottom: 16px;
+        left: 16px;
+    }
+
+    .auth-page button.imperial-sound-emblem {
+        width: 54px;
+        height: 54px;
+        min-width: 54px;
+    }
+
+    .auth-page .imperial-sound-emblem svg {
+        width: 40px;
+        height: 40px;
+    }
+
+    .auth-page .imperial-sound-widget
+    .imperial-sound-panel {
+        width: 230px;
+        max-height: 65vh;
+        overflow-y: auto;
+    }
+}
+
+/* Respeitar preferências de acessibilidade */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page .imperial-sound-widget *,
+    .auth-page .imperial-sound-widget {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   OS ECOS DA FORTALEZA
+   Convite cinematográfico imperial
+   ========================================== */
+
+.auth-page .imperial-invitation {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+
+    width: min(460px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+
+    padding: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    color: #e1ceac;
+
+    background:
+        radial-gradient(
+            ellipse at top,
+            rgba(115, 20, 30, 0.30),
+            transparent 65%
+        ),
+        linear-gradient(
+            160deg,
+            #211014,
+            #10090b 75%
+        );
+
+    border: 1px solid #b89a59;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 0 5px rgba(184, 154, 89, 0.08),
+        0 0 45px rgba(150, 15, 30, 0.25),
+        0 25px 90px rgba(0, 0, 0, 0.85);
+}
+
+
+/* Fundo escurecido e desfocado */
+
+.auth-page .imperial-invitation::backdrop {
+    background: rgba(5, 2, 3, 0.78);
+    backdrop-filter: blur(7px);
+}
+
+
+/* Entrada cinematográfica */
+
+.auth-page .imperial-invitation[open] {
+    animation: imperialInvitationEntrance
+        0.85s ease-out both;
+}
+
+@keyframes imperialInvitationEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Conteúdo central */
+
+.auth-page .imperial-invitation-content {
+    position: relative;
+    padding: 30px 28px 24px;
+    text-align: center;
+}
+
+
+/* Coroa imperial */
+
+.auth-page .imperial-invitation-crown {
+    font-size: 64px;
+    line-height: 1.1;
+
+    color: #d4af37;
+
+    text-shadow:
+        0 0 12px rgba(212, 175, 55, 0.35),
+        0 0 35px rgba(160, 20, 35, 0.55);
+
+    margin-bottom: 12px;
+
+    animation: imperialCrownGlow
+        4s ease-in-out infinite;
+}
+
+@keyframes imperialCrownGlow {
+
+    0%, 100% {
+        filter: brightness(1);
+    }
+
+    50% {
+        filter: brightness(1.25);
+    }
+}
+
+
+/* Identidade da Legião */
+
+.auth-page .imperial-invitation-brand {
+    display: block;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 4px;
+
+    color: #b89a59;
+
+    margin-bottom: 12px;
+}
+
+
+/* Título principal */
+
+.auth-page #imperial-invitation-title {
+    font-family: Georgia, serif;
+
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: 700;
+
+    line-height: 1.2;
+    letter-spacing: 1px;
+
+    color: #e8c77f;
+
+    margin: 0 0 8px;
+
+    text-shadow:
+        0 0 18px rgba(212, 175, 55, 0.18);
+}
+
+
+/* Subtítulo */
+
+.auth-page .imperial-invitation-subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+
+    color: #ba9862;
+
+    margin: 0;
+}
+
+
+/* Divisores ornamentais */
+
+.auth-page .imperial-invitation-divider {
+    position: relative;
+
+    width: 100%;
+    height: 1px;
+
+    margin: 22px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #b89a59,
+        transparent
+    );
+}
+
+.auth-page .imperial-invitation-divider::after {
+    content: "";
+
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 7px;
+    height: 7px;
+
+    background: #d4af37;
+
+    transform:
+        translate(-50%, -50%)
+        rotate(45deg);
+
+    box-shadow:
+        0 0 8px rgba(212, 175, 55, 0.4);
+}
+
+
+/* Mensagem ao visitante */
+
+.auth-page #imperial-invitation-description {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: #e1ceac;
+
+    margin: 0 0 24px;
+}
+
+
+/* Área dos botões */
+
+.auth-page .imperial-invitation-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* Estilo compartilhado dos botões */
+
+.auth-page .imperial-invitation-actions button {
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 16px;
+
+    border-radius: 5px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* Despertar a Fortaleza */
+
+.auth-page .imperial-invitation-accept {
+    color: #f0d498;
+
+    border: 1px solid #b89a59;
+
+    background: linear-gradient(
+        135deg,
+        #781b26,
+        #401016
+    );
+
+    box-shadow:
+        0 0 15px rgba(130, 15, 30, 0.22);
+}
+
+.auth-page .imperial-invitation-accept:hover {
+    background: linear-gradient(
+        135deg,
+        #982532,
+        #59151e
+    );
+
+    box-shadow:
+        0 0 22px rgba(170, 25, 40, 0.4);
+
+    transform: translateY(-2px);
+}
+
+
+/* Prosseguir em silêncio */
+
+.auth-page .imperial-invitation-decline {
+    color: #c5a46d;
+
+    border: 1px solid #806338;
+
+    background: rgba(10, 5, 7, 0.65);
+}
+
+.auth-page .imperial-invitation-decline:hover {
+    background: rgba(184, 154, 89, 0.10);
+
+    box-shadow:
+        0 0 12px rgba(184, 154, 89, 0.12);
+
+    transform: translateY(-2px);
+}
+
+
+/* Acessibilidade dos botões */
+
+.auth-page .imperial-invitation-actions
+button:focus-visible {
+    outline: 2px solid #e8c77f;
+    outline-offset: 4px;
+}
+
+.auth-page .imperial-invitation-actions
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+    transform: none;
+}
+
+
+/* Informação sobre a preferência */
+
+.auth-page .imperial-invitation-note {
+    font-size: 11px;
+    line-height: 1.5;
+
+    color: #a89884;
+
+    margin: 16px 0 0;
+}
+
+
+/* Lema imperial */
+
+.auth-page .imperial-invitation-motto {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+
+    color: #b89a59;
+
+    margin: 0;
+}
+
+
+/* Adaptação para celulares */
+
+@media (max-width: 480px) {
+
+    .auth-page .imperial-invitation-content {
+        padding: 22px 18px;
+    }
+
+    .auth-page .imperial-invitation-crown {
+        font-size: 48px;
+    }
+
+    .auth-page .imperial-invitation-brand {
+        letter-spacing: 2px;
+    }
+
+    .auth-page #imperial-invitation-description {
+        font-size: 14px;
+    }
+}
+
+
+/* Respeitar preferência por menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .auth-page .imperial-invitation[open],
+    .auth-page .imperial-invitation-crown {
+        animation: none;
+    }
+
+    .auth-page .imperial-invitation-actions button {
+        transition: none;
+    }
+}
+/* =========================================
+   LEGIÃO DE SANGUE
+   AVISO DE ENTREGA DO CORREIO IMPERIAL
+   ========================================= */
+
+.auth-page .imperial-mail-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: calc(100% - 32px);
+    max-width: 490px;
+    max-height: 90vh;
+    box-sizing: border-box;
+    overflow-y: auto;
+    padding: 0;
+
+    color: #eaded0;
+    background: radial-gradient(
+        ellipse at top,
+        #301414 0%,
+        #160c0c 45%,
+        #0d0808 100%
+    );
+
+    border: 1px solid #94713d;
+    border-radius: 8px;
+
+    box-shadow:
+        0 0 35px rgba(130, 15, 20, 0.35),
+        0 20px 80px rgba(0, 0, 0, 0.85);
+
+    font-family: Georgia, serif;
+}
+
+.auth-page .imperial-mail-dialog[open] {
+    animation: imperialMailEntrance 0.65s ease-out;
+}
+
+.auth-page .imperial-mail-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(7px);
+}
+
+.imperial-mail-content {
+    padding: 26px;
+    text-align: center;
+}
+
+.imperial-mail-crown {
+    font-size: 46px;
+    line-height: 1.2;
+    color: #d4af37;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.55);
+    animation: imperialMailCrown 4s ease-in-out infinite;
+}
+
+.imperial-mail-brand {
+    display: block;
+    margin-top: 10px;
+    color: #d4af37;
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.imperial-mail-divider {
+    height: 1px;
+    margin: 20px 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #94713d,
+        transparent
+    );
+}
+
+#imperial-mail-title {
+    margin: 0 0 10px;
+    color: #e0b975;
+    font-size: 25px;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+.imperial-mail-subtitle {
+    margin: 0 0 20px;
+    color: #c8aa7c;
+    font-size: 14px;
+    font-style: italic;
+}
+
+#imperial-mail-description {
+    color: #eaded0;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+}
+
+.imperial-mail-security {
+    margin: 20px 0;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.035);
+    border-left: 2px solid #b28b48;
+    text-align: left;
+}
+
+.imperial-mail-security h3 {
+    margin: 0 0 12px;
+    color: #d4af37;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.imperial-mail-security p {
+    color: #e8dbce;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.imperial-mail-security ul {
+    list-style: none;
+    padding: 0;
+    margin: 14px 0;
+}
+
+.imperial-mail-security li {
+    padding: 5px 0;
+    color: #e8dbce;
+    font-size: 13px;
+}
+
+.imperial-mail-security .imperial-mail-warning {
+    padding-top: 12px;
+    border-top: 1px solid rgba(148, 113, 61, 0.3);
+    color: #c5a77c;
+    font-size: 12px;
+}
+
+.auth-page .imperial-mail-content form {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+}
+
+.auth-page .imperial-mail-confirm {
+    width: 100%;
+    padding: 14px 12px;
+
+    background: linear-gradient(
+        180deg,
+        #851722,
+        #490a10
+    );
+
+    border: 1px solid #b28b48;
+    border-radius: 5px;
+
+    color: #f2d79d;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.auth-page .imperial-mail-confirm:hover {
+    background: linear-gradient(
+        180deg,
+        #a52230,
+        #650e17
+    );
+
+    box-shadow: 0 0 20px rgba(170, 25, 35, 0.4);
+    transform: translateY(-1px);
+}
+
+.auth-page .imperial-mail-confirm:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 4px;
+}
+
+.imperial-mail-motto {
+    color: #bd7777;
+    font-size: 15px;
+    font-style: italic;
+}
+
+.imperial-mail-footer {
+    margin-top: 12px;
+    color: #bda17a;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+@keyframes imperialMailEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes imperialMailCrown {
+    0%, 100% {
+        text-shadow: 0 0 12px rgba(212, 175, 55, 0.35);
+    }
+
+    50% {
+        text-shadow: 0 0 28px rgba(212, 175, 55, 0.75);
+    }
+}
+
+@media (max-width: 480px) {
+    .imperial-mail-content {
+        padding: 18px;
+    }
+
+    #imperial-mail-title {
+        font-size: 21px;
+    }
+
+    .imperial-mail-crown {
+        font-size: 38px;
+    }
+
+    .imperial-mail-brand {
+        letter-spacing: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-page .imperial-mail-dialog[open],
+    .imperial-mail-crown {
+        animation: none;
+    }
+
+    .auth-page .imperial-mail-confirm {
+        transition: none;
+    }
+}
+/* AUTENTICAÇÃO IMPERIAL V2 */
+.auth-page .auth-v2 { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+.auth-page .auth-v2 [hidden] { display: none !important; }
+.auth-page .auth-v2 #login-panel, .auth-page .auth-v2 #register-panel { grid-column: 2; grid-row: 1; }
+.auth-page .auth-v2 .imperial-guidance { grid-column: 1; grid-row: 1; border-top-color: #d4af37; animation: entradaImperial .2s ease both; }
+.auth-page .imperial-guidance h2 { font-size: 19px; }
+.auth-page .imperial-guidance h3 { color: #edc477; font-family: Georgia,serif; font-size: 17px; }
+.auth-page .imperial-guidance p { line-height: 1.6; font-size: 14px; white-space: pre-line; }
+.auth-page .auth-card button.auth-switch { background: transparent; box-shadow: none; border: 0; color: #ddb36d; font-size: 14px; text-decoration: underline; }
+.auth-page .auth-card button.auth-switch::before { display: none; }
+@media(max-width: 1200px) { .auth-page .auth-v2 { grid-template-columns: 1fr; } .auth-page .auth-v2 #login-panel, .auth-page .auth-v2 #register-panel, .auth-page .auth-v2 .imperial-guidance { grid-column: 1; grid-row: auto; } .auth-page .auth-v2 .imperial-guidance { order: 1; } }
+@media(prefers-reduced-motion: reduce) { .auth-page .auth-v2 .imperial-guidance { animation: none; } }
+
+.auth-page .auth-v2 #recovery-panel { grid-column: 2; grid-row: 1; }
+.auth-page #recovery-status, .auth-page #reset-status { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
+.auth-page .reset-card { max-width: 440px; margin-left: auto; }
+@media(max-width:1200px) { .auth-page .auth-v2 #recovery-panel { grid-column: 1; grid-row: auto; } }
