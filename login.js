@@ -1,4 +1,5 @@
 
+import { verificarRequisitos } from './forja.js';
 import { cadastrar, entrar, verificarIdentidade, solicitarRecuperacao } from './auth.js';
 
 // ==========================================
@@ -31,11 +32,13 @@ registerForm.addEventListener('submit', async (event) => {
 
     const botao = registerForm.querySelector('button[type="submit"]');
 
-    if (!username || !email || senha.length < 8) {
-        mensagem(registerStatus, 'Preencha corretamente todos os campos.');
+    if (!username || !email || !Object.values(verificarRequisitos(senha)).every(Boolean)) {
+        mensagem(registerStatus, 'Preencha todos os campos e cumpra os requisitos da Forja.');
+        window.ImperialSound?.play('error');
         return;
     }
 
+    if (botao.disabled) return;
     botao.disabled = true;
     botao.textContent = 'Registrando juramento...';
 
@@ -84,6 +87,7 @@ loginForm.addEventListener('submit', async (event) => {
 
     const botao = loginForm.querySelector('button[type="submit"]');
 
+    if (botao.disabled) return;
     botao.disabled = true;
     botao.textContent = 'Verificando identidade...';
 
@@ -177,6 +181,7 @@ recoveryForm.addEventListener('submit', async event => {
     event.preventDefault();
     const button = recoveryForm.querySelector('button');
     const status = document.getElementById('recovery-status');
+    if (button.disabled) return;
     button.disabled = true;
     try {
         const { error } = await solicitarRecuperacao(document.getElementById('recovery-email').value.trim());
@@ -188,3 +193,179 @@ recoveryForm.addEventListener('submit', async event => {
     } catch { mensagem(status, 'Falha na comunicação. Tente novamente.'); }
     finally { button.disabled = false; }
 });
+
+// ==========================================
+// LEGIÃO DE SANGUE
+// FORJA V2 - VISIBILIDADE DA SENHA
+// ==========================================
+
+const senhaImperial = document.getElementById('register-password');
+
+const olhoImperial = document.getElementById('register-password-toggle');
+
+function alterarVisibilidadeImperial(visivel) {
+
+    senhaImperial.type = visivel ? 'text' : 'password';
+
+    const texto = visivel ? 'Ocultar senha' : 'Mostrar senha';
+
+    olhoImperial.setAttribute('aria-label', texto);
+    olhoImperial.setAttribute('aria-pressed', String(visivel));
+    olhoImperial.title = texto;
+
+    olhoImperial.innerHTML = `
+        <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+
+            ${visivel ? '<path d="M3 3L21 21"/>' : ''}
+        </svg>
+    `;
+}
+
+if (senhaImperial && olhoImperial) {
+
+    olhoImperial.addEventListener('click', () => {
+
+        const mostrar = senhaImperial.type === 'password';
+
+        alterarVisibilidadeImperial(mostrar);
+
+    });
+
+    senhaImperial.form?.addEventListener('reset', () => {
+
+        alterarVisibilidadeImperial(false);
+
+    });
+
+}
+
+// ==========================================
+// LEGIÃO DE SANGUE
+// VISIBILIDADE DA SENHA - LOGIN IMPERIAL
+// ==========================================
+
+const senhaLoginImperial = document.getElementById('login-password');
+
+const olhoLoginImperial = document.getElementById('login-password-toggle');
+
+function alterarVisibilidadeLogin(visivel) {
+
+    senhaLoginImperial.type = visivel ? 'text' : 'password';
+
+    const texto = visivel ? 'Ocultar senha' : 'Mostrar senha';
+
+    olhoLoginImperial.setAttribute('aria-label', texto);
+    olhoLoginImperial.setAttribute('aria-pressed', String(visivel));
+    olhoLoginImperial.title = texto;
+
+    olhoLoginImperial.innerHTML = `
+        <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+        >
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+            <circle cx="12" cy="12" r="3"/>
+
+            ${visivel ? '<path d="M3 3L21 21"/>' : ''}
+        </svg>
+    `;
+}
+
+if (senhaLoginImperial && olhoLoginImperial) {
+
+    olhoLoginImperial.addEventListener('click', () => {
+
+        alterarVisibilidadeLogin(
+            senhaLoginImperial.type === 'password'
+        );
+
+    });
+
+    loginForm.addEventListener('submit', () => {
+        alterarVisibilidadeLogin(false);
+    });
+
+    loginForm.addEventListener('reset', () => {
+        alterarVisibilidadeLogin(false);
+    });
+
+    document.querySelectorAll('[data-mode]').forEach(botao => {
+        botao.addEventListener('click', () => {
+            alterarVisibilidadeLogin(false);
+        });
+    });
+
+}
+
+// ==========================================
+// LEGIÃO DE SANGUE
+// FORJA V2 - COPIAR SENHA
+// ==========================================
+
+const botaoCopiarForja = document.getElementById('forja-copiar');
+const campoSenhaForja = document.getElementById('register-password');
+const statusCopiaForja = document.getElementById('forja-copia-status');
+
+let temporizadorCopiaForja;
+
+if (botaoCopiarForja && campoSenhaForja && statusCopiaForja) {
+
+    botaoCopiarForja.addEventListener('click', async () => {
+
+        clearTimeout(temporizadorCopiaForja);
+
+        if (!campoSenhaForja.value) {
+            statusCopiaForja.textContent = 'Forje ou digite uma senha primeiro.';
+            statusCopiaForja.style.color = '#e57373';
+            return;
+        }
+
+        try {
+
+            await navigator.clipboard.writeText(campoSenhaForja.value);
+
+            statusCopiaForja.textContent = '✓ Senha copiada com sucesso!';
+            statusCopiaForja.style.color = '#43d47b';
+
+        } catch {
+
+            statusCopiaForja.textContent = 'Não foi possível copiar. Utilize o olhinho e copie manualmente.';
+            statusCopiaForja.style.color = '#e57373';
+
+        }
+
+        temporizadorCopiaForja = setTimeout(() => {
+            statusCopiaForja.textContent = '';
+        }, 5000);
+
+    });
+
+    campoSenhaForja.addEventListener('input', () => {
+        statusCopiaForja.textContent = '';
+    });
+
+    registerForm.addEventListener('reset', () => {
+        clearTimeout(temporizadorCopiaForja);
+        statusCopiaForja.textContent = '';
+    });
+
+}

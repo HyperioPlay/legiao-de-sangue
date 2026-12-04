@@ -1,0 +1,595 @@
+/* ==========================================
+   LEGIÃO DE SANGUE
+   FORJA DE SENHAS LENDÁRIAS
+   Identidade visual imperial
+========================================== */
+
+.forja-senhas {
+    --forja-cor: #79552c;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid #79552c;
+    border-radius: 6px;
+    background: linear-gradient(
+        145deg,
+        #1b1013,
+        #0c0809
+    );
+    font-family: Georgia, serif;
+}
+
+/* TÍTULO IMPERIAL */
+
+.forja-titulo {
+    margin: 0 0 12px;
+    text-align: center;
+    color: #d4af61;
+    font-size: 18px;
+    letter-spacing: 1px;
+}
+
+/* CORES DAS CLASSIFICAÇÕES */
+
+.forja-senhas[data-nivel="0"] {
+    --forja-cor: #e33d3d;
+}
+
+.forja-senhas[data-nivel="1"] {
+    --forja-cor: #ed8b32;
+}
+
+.forja-senhas[data-nivel="2"] {
+    --forja-cor: #e3c84c;
+}
+
+.forja-senhas[data-nivel="3"] {
+    --forja-cor: #43d47b;
+}
+
+.forja-senhas[data-nivel="4"] {
+    --forja-cor: #ffb53d;
+    border-color: #d4af61;
+    box-shadow: 0 0 18px #ff8c0026;
+}
+
+/* BARRA DE RESISTÊNCIA */
+
+.forja-barra {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin: 12px 0;
+}
+
+.forja-segmento {
+    height: 6px;
+    border-radius: 3px;
+    background: #38272c;
+    transition:
+        background 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.forja-segmento.ativo {
+    background: var(--forja-cor);
+    box-shadow: 0 0 8px var(--forja-cor);
+}
+
+/* CLASSIFICAÇÃO */
+
+.forja-classificacao {
+    position: relative;
+    z-index: 1;
+    margin: 15px 0 8px;
+    text-align: center;
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--forja-cor);
+    text-shadow: 0 0 12px var(--forja-cor);
+    transition: color 0.3s ease;
+}
+
+.forja-mensagem {
+    position: relative;
+    z-index: 1;
+    margin: 8px 0 16px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #c9ad87;
+}
+
+/* REQUISITOS IMPERIAIS */
+
+.forja-requisitos {
+    position: relative;
+    z-index: 1;
+    list-style: none;
+    padding: 12px 0;
+    margin: 0;
+    border-top: 1px solid #493036;
+}
+
+.forja-requisitos li {
+    margin: 7px 0;
+    font-size: 12px;
+    color: #a99b94;
+    transition: color 0.3s ease;
+}
+
+.forja-requisitos li::before {
+    content: '✕';
+    display: inline-block;
+    width: 20px;
+    color: #c76565;
+}
+
+.forja-requisitos li.cumprido {
+    color: #43d47b;
+}
+
+.forja-requisitos li.cumprido::before {
+    content: '✓';
+    color: #43d47b;
+}
+
+/* BOTÃO DO GERADOR */
+
+.forja-gerar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border: 1px solid #b48b49;
+    border-radius: 4px;
+    background: linear-gradient(
+        #781923,
+        #3e090f
+    );
+    color: #f6db9e;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease;
+}
+
+.forja-gerar:hover {
+    box-shadow: 0 0 15px #d4af6155;
+}
+
+.forja-gerar:focus-visible {
+    outline: 2px solid #f6db9e;
+    outline-offset: 3px;
+}
+
+/* PARTÍCULAS E FAÍSCAS */
+
+.forja-particulas {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.forja-faisca {
+    position: absolute;
+    bottom: 0;
+    left: var(--x, 50%);
+    width: var(--tamanho, 3px);
+    height: var(--tamanho, 3px);
+    border-radius: 50%;
+    background: var(--forja-cor);
+    box-shadow: 0 0 9px var(--forja-cor);
+    opacity: 0;
+
+    animation: forja-subir
+        var(--duracao, 2s)
+        ease-out
+        var(--atraso, 0s)
+        infinite;
+}
+
+@keyframes forja-subir {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    25% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(
+                var(--desvio, 20px),
+                -220px
+            )
+            scale(0.2);
+    }
+}
+
+/* AURA LENDÁRIA */
+
+.forja-senhas[data-nivel="4"]
+.forja-classificacao {
+    animation: forja-lendaria 2s
+        ease-in-out infinite;
+}
+
+@keyframes forja-lendaria {
+    0%, 100% {
+        text-shadow:
+            0 0 6px #ffb53d,
+            0 0 12px #ff8c00;
+    }
+
+    50% {
+        text-shadow:
+            0 0 12px #ffdf85,
+            0 0 24px #ff8c00,
+            0 0 35px #ff4500;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .forja-faisca {
+        display: none;
+    }
+
+    .forja-classificacao {
+        animation: none !important;
+    }
+
+    .forja-senhas * {
+        transition: none !important;
+    }
+}
+/* ==========================================
+   LEGIÃO DE SANGUE
+   CELEBRAÇÃO LENDÁRIA IMPERIAL
+========================================== */
+
+.celebracao-lendaria[hidden] {
+    display: none !important;
+}
+
+.celebracao-lendaria {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.65);
+
+    pointer-events: none;
+    overflow: hidden;
+
+    animation: celebracao-entrada 0.6s ease both;
+}
+
+/* PAINEL IMPERIAL */
+
+.celebracao-conteudo {
+    position: relative;
+    z-index: 2;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 560px;
+
+    padding: 35px 25px;
+    text-align: center;
+    font-family: Georgia, serif;
+
+    border: 1px solid #d4af61;
+    border-radius: 8px;
+
+    background: radial-gradient(
+        ellipse at bottom,
+        #54200c,
+        #1b0c0e 55%,
+        #090607
+    );
+
+    box-shadow:
+        0 0 35px #ff8c0055,
+        0 0 90px #a5001933,
+        inset 0 0 30px #d4af6115;
+
+    animation: celebracao-revelar 0.8s ease both;
+}
+
+/* COROA OFICIAL DE SANGUE */
+
+.celebracao-coroa {
+    display: block;
+
+    width: 140px;
+    max-width: 45%;
+    height: auto;
+
+    margin: 0 auto 15px;
+
+    animation: celebracao-coroa 2s ease-in-out infinite;
+}
+
+@keyframes celebracao-coroa {
+    0%, 100% {
+        filter: drop-shadow(0 0 8px #a36b20);
+        transform: translateY(0);
+    }
+
+    50% {
+        filter:
+            drop-shadow(0 0 18px #ffb53d)
+            drop-shadow(0 0 25px #a50019);
+
+        transform: translateY(-5px);
+    }
+}
+
+/* TEXTOS IMPERIAIS */
+
+.celebracao-subtitulo {
+    color: #c9a16a;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin: 10px 0;
+}
+
+.celebracao-titulo {
+    color: #ffcf75;
+
+    font-size: clamp(24px, 5vw, 38px);
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    margin: 18px 0;
+
+    animation: celebracao-brilho 1.8s ease-in-out infinite;
+}
+
+.celebracao-divisor {
+    width: 85%;
+    height: 2px;
+
+    margin: 20px auto;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #ffcf75,
+        transparent
+    );
+
+    box-shadow: 0 0 15px #ff8c00;
+}
+
+.celebracao-mensagem {
+    color: #e8d9c0;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.celebracao-lema {
+    color: #c9ad87;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+/* AURA DE FOGO IMPERIAL */
+
+.celebracao-aura {
+    position: absolute;
+
+    width: min(750px, 95vw);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        #ffb53d44,
+        #ff450022 40%,
+        transparent 70%
+    );
+
+    animation: celebracao-aura 2s ease-in-out infinite;
+}
+
+/* FAÍSCAS DA CELEBRAÇÃO */
+
+.celebracao-faiscas {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    --forja-cor: #ffb53d;
+}
+
+.celebracao-faiscas .forja-faisca {
+    animation-name: celebracao-faisca-subir;
+}
+
+@keyframes celebracao-faisca-subir {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform: translate(
+            var(--desvio, 40px),
+            -100vh
+        ) scale(0.2);
+    }
+}
+
+/* ANIMAÇÕES CINEMATOGRÁFICAS */
+
+@keyframes celebracao-entrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes celebracao-revelar {
+    from {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes celebracao-brilho {
+    0%, 100% {
+        text-shadow:
+            0 0 10px #ffb53d,
+            0 0 20px #ff8c00;
+    }
+
+    50% {
+        text-shadow:
+            0 0 15px #ffdf85,
+            0 0 30px #ff8c00,
+            0 0 45px #ff4500;
+    }
+}
+
+@keyframes celebracao-aura {
+    0%, 100% {
+        opacity: 0.6;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* ENCERRAMENTO SUAVE */
+
+.celebracao-lendaria.encerrando {
+    animation: celebracao-saida 0.7s ease both;
+}
+
+@keyframes celebracao-saida {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .celebracao-lendaria,
+    .celebracao-lendaria *,
+    .celebracao-lendaria.encerrando {
+        animation: none !important;
+    }
+
+    .celebracao-faiscas {
+        display: none;
+    }
+}
+
+
+/* Evita o espaçamento global das seções da página inicial. */
+.auth-page .auth-card .forja-senhas { padding: 16px; margin: 0; width: 100%; min-width: 0; }
+.celebracao-conteudo { max-height: calc(100dvh - 40px); overflow: hidden; }
+
+
+/* ==========================================
+   LEGIÃO DE SANGUE
+   CONSELHO IMPERIAL DE SEGURANÇA
+   ========================================== */
+
+.forja-senhas .forja-conselho {
+    position: relative;
+    margin-top: 16px;
+    padding: 14px;
+    border: 1px solid #79552c;
+    border-radius: 6px;
+    background: linear-gradient(
+        145deg,
+        rgba(212, 175, 55, 0.08),
+        rgba(0, 0, 0, 0.35)
+    );
+    box-shadow: inset 0 0 15px rgba(212, 175, 55, 0.04);
+}
+
+.forja-senhas .forja-conselho h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    color: #d4af37;
+    font-size: 15px;
+    letter-spacing: 0;
+}
+
+.forja-senhas .forja-conselho h4 svg {
+    flex-shrink: 0;
+    color: #d4af37;
+}
+
+.forja-senhas .forja-conselho p {
+    margin: 0;
+    color: #dfcba8;
+    font-size: 13px;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+
+.forja-senhas .forja-conselho small {
+    display: block;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(212, 175, 55, 0.2);
+    color: #bda98b;
+    font-size: 11px;
+    font-weight: normal;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-transform: none;
+}

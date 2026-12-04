@@ -3,3 +3,169 @@
 .coroa-mini { display:inline-block; width:1.65em; height:auto; vertical-align:middle; object-fit:contain; }
 @keyframes brilho-imperial { 0%,100% {filter:drop-shadow(0 0 3px #a36b20);} 50% {filter:drop-shadow(0 0 9px #e8b74e) drop-shadow(0 3px 5px #a50019);} }
 @media (prefers-reduced-motion:reduce) { .coroa-imperial {animation:none;} }
+/* =========================================
+   COROA DE SANGUE - ANIMACAO IMPERIAL
+   ========================================= */
+
+.coroa-animada {
+    position: relative;
+    display: inline-block;
+    vertical-align: middle;
+    isolation: isolate;
+    overflow: visible;
+}
+
+.coroa-animada .coroa-imperial {
+    position: relative;
+    display: block;
+    z-index: 2;
+}
+
+/* GOTAS DE SANGUE */
+
+.gota-sangue {
+    position: absolute;
+    top: 78%;
+    width: 3px;
+    height: 8px;
+    border-radius: 70% 70% 50% 50%;
+    background: linear-gradient(
+        to bottom,
+        #e32636,
+        #8b0012,
+        #390008
+    );
+    box-shadow: 0 0 4px #a50019;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 1;
+    animation: sangue-escorrendo 5s infinite;
+}
+
+.gota-1 {
+    left: 19%;
+    animation-delay: 0.3s;
+    animation-duration: 4.5s;
+}
+
+.gota-2 {
+    left: 34%;
+    animation-delay: 2.1s;
+    animation-duration: 5.5s;
+}
+
+.gota-3 {
+    left: 49%;
+    animation-delay: 1.2s;
+    animation-duration: 4.8s;
+}
+
+.gota-4 {
+    left: 65%;
+    animation-delay: 3.4s;
+    animation-duration: 6s;
+}
+
+.gota-5 {
+    left: 80%;
+    animation-delay: 2.7s;
+    animation-duration: 5.2s;
+}
+
+@keyframes sangue-escorrendo {
+    0%, 20% {
+        opacity: 0;
+        transform: translateY(0) scaleY(0.3);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(2px) scaleY(1.2);
+    }
+
+    45% {
+        opacity: 0.95;
+        transform: translateY(7px) scaleY(1);
+    }
+
+    75% {
+        opacity: 0.7;
+        transform: translateY(24px) scaleY(0.8);
+    }
+
+    90%, 100% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.4);
+    }
+}
+
+/* FAISCAS CARMESIM */
+
+.faisca-imperial {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: #ff4949;
+    box-shadow:
+        0 0 4px #ff2020,
+        0 0 8px #b90019;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 3;
+    animation: faisca-carmesim 4s infinite;
+}
+
+.faisca-1 {
+    left: 8%;
+    top: 55%;
+    animation-delay: 0.5s;
+}
+
+.faisca-2 {
+    left: 90%;
+    top: 45%;
+    animation-delay: 1.8s;
+}
+
+.faisca-3 {
+    left: 30%;
+    top: 20%;
+    animation-delay: 2.6s;
+}
+
+.faisca-4 {
+    left: 72%;
+    top: 30%;
+    animation-delay: 3.4s;
+}
+
+@keyframes faisca-carmesim {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.5);
+    }
+
+    30% {
+        opacity: 0.9;
+    }
+
+    65% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(5px, -28px) scale(0.2);
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .gota-sangue,
+    .faisca-imperial {
+        animation: none;
+        display: none;
+    }
+}

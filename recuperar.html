@@ -1,5 +1,173 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Recuperação Imperial | Legião de Sangue</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="login.css"><link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-<link rel="stylesheet" href="identidade.css">
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+
+    <title>Recuperação Imperial | Legião de Sangue</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="identidade.css">
+    <link rel="stylesheet" href="forja.css">
+
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+
 </head>
-<body class="auth-page"><video class="imperial-background" autoplay muted loop playsinline><source src="assets/imperador.mp4" type="video/mp4"></video><div class="imperial-overlay"></div><main class="auth-container"><header class="auth-header"><span class="auth-crown"><img class="coroa-imperial" src="assets/coroa-de-sangue.png" alt="" aria-hidden="true"></span><h1>Legião de Sangue</h1><p>SISTEMA DE DEFESA IMPERIAL</p></header><section class="auth-card reset-card"><h2>Restaurar minha identidade</h2><p id="reset-status" role="status">Verificando teu link de recuperação...</p><form id="reset-form" hidden style="display:none"><label for="new-password">Nova senha</label><input id="new-password" type="password" autocomplete="new-password" minlength="8" required><label for="confirm-password">Confirma tua nova senha</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="8" required><p>Use maiúsculas, minúsculas, números e símbolos. Recomendamos 16 caracteres ou mais.</p><button type="submit">Selar minha nova senha</button></form><button id="reset-exit" type="button" class="auth-switch">Retomar o login</button></section></main><footer>A morte não é o fim.</footer><script type="module" src="recuperar.js"></script></body></html>
+
+<body class="auth-page">
+
+    <video class="imperial-background" autoplay muted loop playsinline>
+        <source src="assets/imperador.mp4" type="video/mp4">
+    </video>
+
+    <div class="imperial-overlay"></div>
+
+    <main class="auth-container">
+
+        <header class="auth-header">
+
+            <span class="auth-crown">
+                <img
+                    class="coroa-imperial"
+                    src="assets/coroa-de-sangue.png"
+                    alt=""
+                    aria-hidden="true"
+                >
+            </span>
+
+            <h1>Legião de Sangue</h1>
+
+            <p>SISTEMA DE DEFESA IMPERIAL</p>
+
+        </header>
+
+        <section class="auth-card reset-card">
+
+            <h2>Restaurar minha identidade</h2>
+
+            <p id="reset-status" role="status">
+                Verificando teu link de recuperação...
+            </p>
+
+            <form id="reset-form" hidden style="display:none">
+
+                <!-- NOVA SENHA -->
+
+                <label for="new-password">
+                    Nova senha
+                </label>
+
+                <div class="senha-imperial-campo">
+
+                    <input
+                        id="new-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="senha-imperial-olho"
+                        id="new-password-toggle"
+                        aria-label="Mostrar nova senha"
+                        aria-controls="new-password"
+                        aria-pressed="false"
+                        title="Mostrar nova senha"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <!-- CONFIRMAÇÃO DA SENHA -->
+
+                <label for="confirm-password">
+                    Confirma tua nova senha
+                </label>
+
+                <div class="senha-imperial-campo">
+
+                    <input
+                        id="confirm-password"
+                        type="password"
+                        autocomplete="new-password"
+                        minlength="8"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="senha-imperial-olho"
+                        id="confirm-password-toggle"
+                        aria-label="Mostrar confirmação da senha"
+                        aria-controls="confirm-password"
+                        aria-pressed="false"
+                        title="Mostrar confirmação da senha"
+                    >
+                        <svg
+                            width="22"
+                            height="22"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+
+                </div>
+
+                <p>
+                    Use maiúsculas, minúsculas, números e símbolos.
+                    Recomendamos 16 caracteres ou mais.
+                </p>
+
+                <button type="submit">
+                    Selar minha nova senha
+                </button>
+
+            </form>
+
+            <button
+                id="reset-exit"
+                type="button"
+                class="auth-switch"
+            >
+                Retomar o login
+            </button>
+
+        </section>
+
+    </main>
+
+    <footer>A morte não é o fim.</footer>
+
+    <script type="module" src="recuperar.js"></script>
+
+</body>
+
+</html>

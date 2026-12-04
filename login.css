@@ -1973,3 +1973,59 @@ button:disabled {
 .auth-page #recovery-status, .auth-page #reset-status { font-size: 14px; line-height: 1.6; overflow-wrap: anywhere; }
 .auth-page .reset-card { max-width: 440px; margin-left: auto; }
 @media(max-width:1200px) { .auth-page .auth-v2 #recovery-panel { grid-column: 1; grid-row: auto; } }
+
+
+/* ==========================================
+   LEGIÃO DE SANGUE
+   FORJA V2 - VISIBILIDADE DA SENHA
+   ========================================== */
+
+.auth-page .senha-imperial-campo {
+    position: relative;
+    width: 100%;
+}
+
+.auth-page .senha-imperial-campo input {
+    width: 100%;
+    padding-right: 48px;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.auth-page .senha-imperial-campo .senha-imperial-olho {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    box-shadow: none;
+
+    color: #d4af37;
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.auth-page .senha-imperial-campo .senha-imperial-olho:hover {
+    background: transparent;
+    box-shadow: none;
+    transform: translateY(-50%);
+    color: #ffdf91;
+}
+
+.auth-page .senha-imperial-olho:focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+}
